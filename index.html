@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fit to Pursue</title>
+<meta name="theme-color" content="#800239">
+<meta name="description" content="Before you swipe: score a prospect with the We. Fit to Pursue methodology.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fit to Pursue">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: flirty but decisive – a dating app for prospects, dressed in We. plum
+   IDEA: a swipe app: build their profile, three dates, a chemistry meter, then swipe on the match card
+   PICTURE: the live dating profile card and the filling chemistry heart; the swipeable match card at the end
+   COLOUR and TYPE: We. plum field, natural white, aqua and canary accents; Libre Baskerville italic headings, Source Sans 3 body
+   LAYOUT: plum header band, date stepper, card + sticky chemistry panel on laptop; card then sticky bottom bar on phone */
+:root{color-scheme:light dark;
+ --plum:#800239;--plum2:#A50451;--aqua:#167D83;--canary:#F2C75A;
+ --bg:light-dark(#FFF4ED,#1C0410);--card:light-dark(#FFFFFF,#2A0A1A);--ink:light-dark(#343434,#F6E9EE);
+ --muted:light-dark(#6B5A60,#C9AEB8);--line:light-dark(#EBD6DC,#4A1D31);--chip:light-dark(#FBEFF2,#3A1225);
+ --head:light-dark(#800239,#F7B9D2);--soft:light-dark(#F1E4E6,#3A2430);--gold:light-dark(#FFF6DA,#3B3010)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-style:italic;line-height:1.1;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--canary);outline-offset:2px}
+.top{background:var(--plum);color:#FFF4ED;padding:calc(18px + env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) 22px max(4vw,16px,env(safe-area-inset-left))}
+.top .in{max-width:1180px;margin:auto;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}
+.brand svg{width:46px;height:46px;flex:none}
+.brand h1{font-size:clamp(26px,4vw,38px)}
+.brand p{margin:2px 0 0;font-size:15px;opacity:.85}
+.steps{max-width:1180px;margin:18px auto 0;display:flex;gap:6px;flex-wrap:wrap}
+.steps button{flex:1 1 120px;border:0;border-radius:12px;padding:8px 12px;min-height:48px;text-align:left;background:rgba(255,255,255,.1);color:#FFF4ED}
+.steps button small{display:block;font-size:13px;opacity:.8}
+.steps button b{font-weight:600}
+.steps button[aria-current=step]{background:#FFF4ED;color:var(--plum)}
+.steps button.done b::after{content:" ♥";color:var(--canary)}
+.steps button.done[aria-current=step] b::after{color:var(--plum2)}
+main{max-width:1180px;margin:auto;padding:24px max(4vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.card{background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(128,2,57,.10);padding:clamp(18px,3vw,30px)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--head)}
+.stagehead{margin-bottom:18px}
+.stagehead h2{font-size:clamp(28px,4vw,40px);color:var(--head);margin-top:8px}
+.stagehead p{margin:6px 0 0;color:var(--muted)}
+.q{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;background:var(--card)}
+.q.scored{border-color:color-mix(in srgb,var(--sc) 55%,transparent)}
+.q h3{font-size:19px;color:var(--ink);font-style:normal;font-weight:700}
+.q .crit{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:14px;color:var(--muted)}
+.q .rng{font-weight:700;background:var(--ink);color:var(--card);border-radius:999px;padding:0 9px;white-space:nowrap;font-size:13px}
+.crit-d{margin-top:8px;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--chip)}
+.crit-d p{margin:0}
+.crit-d ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.crit-d li{display:flex;gap:8px}
+.crit-d li b{flex:none;min-width:42px;text-align:center;border-radius:999px;background:var(--card);color:var(--head);font-size:13px;padding:1px 6px;height:fit-content}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:12px}
+.chips button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--chip);font-weight:700;font-size:17px}
+.chips button[aria-pressed=true]{background:var(--sc);border-color:var(--sc);color:var(--sct)}
+.react{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:15px;padding:8px 12px;border-radius:10px;background:var(--soft)}
+.react:empty{display:none}
+.flag{flex:none;display:inline-flex;gap:5px;align-items:center;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px 2px 7px;white-space:nowrap}
+.flag svg{width:14px;height:14px}
+.flag.g{background:var(--aqua);color:#fff}.flag.b{background:#E9DCC4;color:#4A3B1E}.flag.r{background:#C8102E;color:#fff}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+textarea{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg);min-height:48px;resize:vertical}
+.subtotal{margin-top:18px;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:16px;background:var(--sc);color:var(--sct);font-weight:700;font-size:18px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{min-height:48px;border-radius:999px;border:0;padding:10px 22px;font-weight:700;background:var(--plum);color:#FFF4ED}
+.btn.ghost{background:none;color:var(--head);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* profile builder */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
+.pcard{border-radius:24px;overflow:hidden;background:var(--plum);color:#FFF4ED;box-shadow:0 14px 30px rgba(128,2,57,.25);position:relative}
+.pcard .ph{height:210px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#C04F85,#800239 55%,#4F0123)}
+.av{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:#FFF4ED;color:var(--plum);font-family:"Libre Baskerville",serif;font-size:44px;box-shadow:0 0 0 6px rgba(255,244,237,.25)}
+.pcard .bd{padding:16px 18px 18px}
+.pcard h3{font-size:24px}
+.pcard .meta{font-size:15px;opacity:.85;margin-top:4px}
+.pcard .lf{margin-top:12px;font-size:14px;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px}
+.star{position:absolute;top:14px;right:14px;background:var(--canary);color:var(--plum);border-radius:999px;padding:4px 12px 4px 8px;font-weight:700;font-size:14px;display:flex;gap:4px;align-items:center}
+.star svg{width:16px;height:16px}
+label.f{display:block;font-weight:600;margin-top:16px}
+label.f input{display:block;width:100%;margin-top:6px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg)}
+.toggle{display:flex;gap:14px;align-items:center;margin-top:20px;padding:16px;border-radius:18px;background:var(--gold);border:1px solid light-dark(#F2C75A,#6B5520)}
+.toggle input{width:26px;height:26px;accent-color:var(--plum);flex:none}
+.rule{margin-top:20px;padding:16px 18px;border-radius:18px;background:var(--plum2);color:#FFF4ED}
+.rule b{display:block;font-family:"Libre Baskerville",serif;font-style:italic;font-weight:400;font-size:19px}
+/* chemistry panel */
+aside{position:sticky;top:16px}
+.meter h2{font-size:26px;color:var(--head)}
+.chem{display:flex;gap:14px;align-items:center;margin-top:14px}
+.chem svg{width:96px;height:88px;flex:none}
+.chem b{font-family:"Libre Baskerville",serif;font-size:52px;color:var(--head);line-height:1;display:block}
+.chem span{color:var(--muted);font-size:15px}
+.bar{margin-top:12px}
+.bar .l{display:flex;justify-content:space-between;font-size:15px;font-weight:600;gap:8px}
+.bar .t{height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:5px}
+.bar .t i{display:block;height:100%;border-radius:999px;transition:width .4s}
+.prog{font-size:15px;color:var(--muted);margin-top:12px}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.verdicts{display:grid;gap:8px;margin-top:14px}
+.v{border-radius:16px;padding:12px 14px;opacity:.45;transition:opacity .3s,transform .3s}
+.v.on{opacity:1;transform:scale(1.02);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.v .h{display:flex;justify-content:space-between;gap:8px;font-family:"Libre Baskerville",serif;font-style:italic;font-size:18px}
+.v .h em{font-style:normal;font-family:"Source Sans 3",sans-serif;font-weight:700;font-size:14px;background:rgba(0,0,0,.18);padding:1px 9px;border-radius:999px;white-space:nowrap}
+.v p{margin:4px 0 0;font-size:15px}
+.v1{background:var(--aqua);color:#fff}.v2{background:var(--canary);color:#3A1020}.v3{background:var(--soft);color:var(--ink)}
+/* result */
+.result{text-align:center;position:relative;overflow:hidden}
+.pair{display:flex;justify-content:center;margin:18px 0 6px}
+.pair .av{width:96px;height:96px;font-size:34px;border:4px solid var(--card)}
+.pair .av.we{background:var(--plum);color:#FFF4ED;margin-right:-18px;z-index:1}
+.pair .av.we svg{width:70px;height:70px}
+.result h2.big{font-size:clamp(36px,7vw,56px);color:var(--head)}
+.result .sub{color:var(--muted);font-size:18px;margin-top:6px}
+.deck{position:relative;max-width:420px;margin:20px auto 0;touch-action:pan-y}
+.mcard{border-radius:24px;padding:20px;text-align:left;cursor:grab;user-select:none;transition:transform .3s;position:relative}
+.mcard.drag{transition:none;cursor:grabbing}
+.mcard .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mcard .n{font-family:"Libre Baskerville",serif;font-size:clamp(64px,12vw,88px);line-height:1}
+.mcard .of{font-size:16px;opacity:.85}
+.mcard .h{font-size:26px;margin-top:8px}
+.mcard p{font-size:17px;margin:8px 0 0}
+.stamp{position:absolute;top:18px;padding:4px 12px;border:3px solid;border-radius:10px;font-weight:700;font-size:20px;opacity:0;transform:rotate(-12deg);pointer-events:none}
+.stamp.yes{left:18px;color:#fff;border-color:#fff;background:var(--plum2)}.stamp.no{right:18px;transform:rotate(12deg);color:var(--ink);border-color:var(--ink);background:var(--card)}
+.hint{font-size:14px;color:var(--muted);margin-top:10px}
+.warn{margin:18px auto 0;max-width:520px;text-align:left;padding:12px 16px;border-radius:14px;background:var(--gold);font-size:15px}
+.breakdown{margin:20px auto 0;max-width:520px;text-align:left;display:grid;gap:8px}
+.breakdown div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--chip);font-weight:600}
+.swipe{display:flex;justify-content:center;gap:28px;margin-top:22px}
+.swipe button{width:72px;height:72px;border-radius:50%;border:0;font-size:30px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.swipe .no{background:var(--soft);color:var(--ink)}.swipe .yes{background:var(--plum2);color:#fff}
+.swipe small{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.status{min-height:24px;margin-top:12px;font-weight:600;color:var(--aqua)}
+.status button{margin-left:8px;border:0;background:none;color:var(--head);text-decoration:underline;font-weight:700;min-height:32px}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.hearts i{position:absolute;bottom:-30px;font-style:normal;color:var(--plum2);animation:float 2.6s ease-out forwards;opacity:0}
+@keyframes float{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-520px) scale(1.3);opacity:0}}
+.mob{display:none}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{display:none}
+ .mob{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--plum);color:#FFF4ED;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;justify-content:space-between}
+ .mob .c{display:flex;gap:10px;align-items:center}
+ .mob svg{width:34px;height:31px}
+ .mob b{font-family:"Libre Baskerville",serif;font-size:26px}
+ .mob span{font-size:14px;opacity:.85}
+ .mob .btn{background:#FFF4ED;color:var(--plum);min-height:44px;padding:8px 16px}}
+@media(max-width:720px){.pgrid{grid-template-columns:minmax(0,1fr)}.pcard{order:-1;max-width:340px;width:100%;margin:0 auto}.pcard .ph{height:150px}}
+@media(max-width:600px){.steps button{flex:1 1 30%;padding:6px 8px}.steps button small{display:none}.top{padding-bottom:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <div class="brand">
+   <svg viewBox="0 0 160 160" role="img" aria-label="We."><circle cx="80" cy="80" r="75" fill="#FFF4ED"/><g fill="#800239"><path id="weW" d="M80.15 87.15C80.15 90.38 79.12 93.36 77.36 95.79 74.68 99.52 70.29 101.95 65.35 101.95 60.41 101.95 56.02 99.52 53.34 95.79 53.28 95.73 53.23 95.65 53.19 95.59 53.15 95.65 53.11 95.73 53.04 95.79 50.36 99.52 45.99 101.95 41.03 101.95 36.07 101.95 31.7 99.52 29.03 95.79 27.27 93.36 26.24 90.38 26.24 87.15L26.24 58.33 36.76 58.33 36.76 86.34C36.76 89.42 39.26 91.92 42.34 91.92 45.42 91.92 47.93 89.42 47.93 86.34L47.93 58.33 58.45 58.33 58.45 86.34C58.45 89.42 60.95 91.92 64.04 91.92 67.13 91.92 69.63 89.42 69.63 86.34L69.63 58.33 80.15 58.33Z"/><path id="weE" d="M119.76 84.78C119.76 75.29 112.07 67.6 102.58 67.6 93.09 67.6 85.41 75.29 85.41 84.78 85.41 94.27 93.1 101.95 102.58 101.95 110.01 101.95 116.35 97.23 118.74 90.62L108.32 90.62C106.85 92.06 104.83 92.96 102.58 92.96 99.02 92.96 95.98 90.67 94.86 87.5L119.54 87.5C119.69 86.61 119.76 85.71 119.76 84.78ZM95.16 81.33C96.46 78.52 99.29 76.58 102.58 76.58 105.87 76.58 108.72 78.52 110.01 81.33Z"/><circle id="weDot" cx="129.65" cy="95.71" r="6.24"/></g></svg>
+   <div><h1>Fit to Pursue</h1><p>Before you swipe: find out if a prospect is really our type</p></div>
+  </div>
+ </div>
+ <nav class="steps" id="steps" aria-label="Dates"></nav>
+</header>
+
+<main id="main">
+ <section id="view" class="card" aria-live="polite"></section>
+ <aside class="card meter" id="meter"></aside>
+</main>
+<div class="mob" id="mob"></div>
+
+<script>
+{
+const STAGES=[
+ {id:'s1',n:1,date:'First date',title:'Read the profile',sub:'Relevance · fit and strategy',flirt:'Before anything else: are they even our type?',max:34,sc:'#800239',sct:'#FFF4ED',qs:[
+  {id:'cat',q:'Have we dated your type recently?',name:'Category experience',max:8,d:'We have recent (less than two years old) category-specific experience in the prospect’s industry or sector.'},
+  {id:'proof',q:'Have we dated this type before?',name:'Proof points',max:8,d:'We have three or more written case studies that support the prospect’s challenges.'},
+  {id:'sweet',q:'Are you our type?',name:'Sector sweet spot',max:6,d:'This prospect fits our agency or sector sweet spot (an interesting innovation or transformation story) and aligns with our core capabilities.'},
+  {id:'growth',q:'Will you help us thrive?',name:'Growth footprint',max:4,d:'Is this prospect a strategic target for an adjacent industry, and/or will they contribute directly to local market growth?'},
+  {id:'inhouse',q:'Can we do this without a third wheel?',name:'In-house delivery',max:2,d:'We can credibly offer the experience needed completely in-house. Score 0 if you must rely on an unvetted partner.'},
+  {id:'conflict',q:'Would our current partners mind?',name:'Conflict check',max:2,d:'This prospect represents zero conflict of interest with our current regional or global client base.'},
+  {id:'anchor',q:'Are we already seeing you abroad?',name:'Global network anchor',max:4,d:'Is this a retained brand or client in one or more other international We. offices? Score 4 if they are an international anchor client.'}]},
+ {id:'s2',n:2,date:'Second date',title:'Are they serious?',sub:'Revenue · trading conditions',flirt:'Lovely chat. Now, are they actually ready for something real?',max:34,sc:'#167D83',sct:'#FFFFFF',qs:[
+  {id:'signal',q:'Has something big just changed for you?',name:'Funded change signal',max:2,opts:[0,2],d:'Is there a verified, funded corporate change signal? 2 = yes, 0 = no.',bands:[[2,2,'Yes: a verified, funded change signal'],[0,0,'No verified, funded signal yet']]},
+  {id:'tier',q:'Are you in our league?',name:'Revenue tier',max:6,d:'The target’s revenue size matches our high-yield tier profiles.',bands:[[5,6,'Their annual revenue or funding tier comfortably matches our ideal customer profile'],[3,4,'Somewhere in between: a reasonable but not ideal fit'],[0,2,'Small company, tight margins: likely to see We. as too expensive']]},
+  {id:'viab',q:'Will you pick up the bill, or always ask to split it?',name:'Commercial viability',max:10,d:'Can they afford our standard fees without forcing us into a discount?',bands:[[8,10,'A documented history of paying premium rates for top-tier consultancy, or the clear financial scale to support our standard fees'],[4,7,'Some signs they’ll pay fair rates, with a few question marks'],[0,3,'Known for squeezing suppliers, demanding cheap commodity work, or currently cutting costs']]},
+  {id:'horizon',q:'Looking for something long-term, or just a fling?',name:'Growth horizon',max:10,d:'This opportunity is for a retainer or a strategic On-Ramp pilot project with clear, immediate potential for expansion.',bands:[[8,10,'Retainer anchor, or an On-Ramp pilot with a rapid expansion path'],[4,7,'A standard standalone project with mild growth potential'],[0,3,'A low-margin project with no potential for expansion']]},
+  {id:'density',q:'Are you seeing other agencies?',name:'Competitive density',max:6,d:'How many other agencies are in the room?',bands:[[5,6,'Sole source: we generated this lead through our own outreach or a warm referral, no other agencies are in the room, and we control the narrative'],[3,4,'A few others may be in the mix, but we’re well placed'],[0,2,'High density: they’re talking to several agencies at once, or hinting at a competitive review']]}]},
+ {id:'s3',n:3,date:'Third date',title:'Meet the friends',sub:'Client · relationship and culture',flirt:'Time to meet the people around them. Will they get on with us?',max:20,sc:'#F2C75A',sct:'#3A1020',qs:[
+  {id:'market',q:'Will we want to show you off?',name:'Marketable work',max:4,d:'The work will be highly compelling and motivating, and will make us significantly more marketable to adjacent target sectors.'},
+  {id:'buyer',q:'Can we meet you, not just your PA?',name:'Economic buyer access',max:6,d:'We have direct, unmitigated access to the key decision-makers. Score 0 if access is restricted to a procurement handler.'},
+  {id:'advocate',q:'Is a mutual friend vouching for us?',name:'Inside advocacy',max:6,d:'We have a personal relationship with an inside champion who is actively willing to give guidance throughout the cycle.'},
+  {id:'ethics',q:'Do our values match?',name:'Ethical alignment',max:2,d:'The prospect maps cleanly to our values and has a transparent track record of being an ethical operator.'},
+  {id:'partner',q:'Do you treat partners like partners?',name:'Partnership mentality',max:2,d:'The client has a known history of treating agencies as strategic partners rather than transactional suppliers.'}]}];
+const ALLQ=STAGES.flatMap(s=>s.qs);
+const VERDICTS=[
+ {k:'match',min:75,cls:'v1',h:'It’s a match!',r:'75+',sub:'You both swiped right.',p:'Ask them out: deploy “Audit Bait” and run Stage 3 Diagnostic Discovery.'},
+ {k:'slow',min:55,cls:'v2',h:'Slow burn',r:'55–74',sub:'There’s chemistry, but it’s early days.',p:'Stay in their DMs. No bespoke audits yet: try an exec round-table, Daniel’s industry panel or a warm LinkedIn intro, and aim to turn it into a match.'},
+ {k:'friends',min:0,cls:'v3',h:'Let’s just be friends',r:'0–54',sub:'It’s not us, it’s them.',p:'Low-cost automated nurture only. They get the Christmas card.'}];
+const FLAG={g:'Green flag',b:'Beige flag',r:'Red flag'};
+const STEPS=[{id:'profile',t:'Their profile',s:'Who caught your eye?'},...STAGES.map(s=>({id:s.id,t:s.date,s:s.title})),{id:'result',t:'Swipe',s:'Compatibility check'}];
+const KEY='ftp-draft-v1';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>({name:'',sector:'',lead:'',looking:'',hunting:false,scores:{},notes:{}});
+let st=blank(),step='profile',view='score',status='',undo=null,celebrated=false;
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.st){st=Object.assign(blank(),d.st);step=d.step||'profile'}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,step}))}catch(e){}};
+const stageTotal=s=>s.qs.reduce((a,q)=>a+(st.scores[q.id]??0),0);
+const total=()=>STAGES.reduce((a,s)=>a+stageTotal(s),0)+(st.hunting?5:0);
+const answered=()=>ALLQ.filter(q=>st.scores[q.id]!=null).length;
+const complete=()=>answered()===ALLQ.length;
+const verdictOf=n=>VERDICTS.find(v=>n>=v.min);
+const stageDone=s=>s.qs.every(q=>st.scores[q.id]!=null);
+const flagOf=(q,v)=>{if(v==null)return null;const r=v/q.max;return r>=.75?'g':r<=.25?'r':'b'};
+const initials=n=>(String(n||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('')||'?').toUpperCase();
+const $=id=>document.getElementById(id);
+const flagSvg='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14" stroke="currentColor" stroke-width="2"/><path d="M4 2h9l-2.5 3.5L13 9H4z" fill="currentColor"/></svg>';
+const starSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>';
+const weMark='<svg viewBox="20 50 120 60" aria-hidden="true"><g fill="#FFF4ED"><use href="#weW"/><use href="#weE"/><use href="#weDot"/></g></svg>';
+let hid=0;
+function heart(frac){
+ const k='hc'+(hid++);const y=88-80*Math.max(0,Math.min(1,frac));
+ return `<svg viewBox="0 0 96 88" aria-hidden="true"><defs><clipPath id="${k}"><path d="M48 84C20 64 4 48 4 28 4 14 15 4 28 4c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 20-16 36-44 56z"/></clipPath></defs>
+  <path d="M48 84C20 64 4 48 4 28 4 14 15 4 28 4c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 20-16 36-44 56z" fill="var(--soft)"/>
+  <rect x="0" y="${y}" width="96" height="88" fill="#A50451" clip-path="url(#${k})" style="transition:y .5s"/>
+  <path d="M48 84C20 64 4 48 4 28 4 14 15 4 28 4c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 20-16 36-44 56z" fill="none" stroke="#800239" stroke-width="3"/></svg>`;
+}
+function flagCounts(){const c={g:0,b:0,r:0};ALLQ.forEach(q=>{const f=flagOf(q,st.scores[q.id]);if(f)c[f]++});return c}
+
+function renderSteps(){
+ $('steps').style.display=view==='score'?'':'none';
+ $('steps').innerHTML=STEPS.map(x=>{const s=STAGES.find(g=>g.id===x.id);const done=x.id==='profile'?!!st.name.trim():s?stageDone(s):false;
+  return `<button data-step="${x.id}" class="${done?'done':''}" ${x.id===step?'aria-current="step"':''}><b>${esc(x.t)}</b><small>${esc(x.s)}</small></button>`}).join('');
+}
+function renderMeter(){
+ const n=total(),v=verdictOf(n),c=complete(),fc=flagCounts();
+ $('meter').innerHTML=`<h2>Chemistry</h2>
+  <div class="chem">${heart(n/93)}<div><b>${n}</b><span>out of 88${st.hunting?' + 5 Super Like':''}</span></div></div>
+  ${STAGES.map(s=>{const t=stageTotal(s);return `<div class="bar"><div class="l"><span>${s.date}: ${esc(s.title)}</span><span>${t} / ${s.max}</span></div><div class="t"><i style="width:${t/s.max*100}%;background:${s.sc}"></i></div></div>`}).join('')}
+  <div class="flags">${Object.keys(FLAG).map(k=>`<span class="flag ${k}">${flagSvg}${fc[k]} ${FLAG[k].split(' ')[0].toLowerCase()}</span>`).join('')}</div>
+  <div class="prog">${c?'Every question answered. Time to swipe.':`Still getting to know them: ${answered()} of ${ALLQ.length} questions answered. No swiping on a first impression.`}</div>
+  <div class="verdicts">${VERDICTS.map(x=>`<div class="v ${x.cls} ${c&&x===v?'on':''}"><div class="h"><span>${x.h}</span><em>${x.r}</em></div></div>`).join('')}</div>`;
+ $('mob').innerHTML=`<div class="c">${heart(n/93)}<div><b>${n}</b> <span>/ 88 · ${answered()} of ${ALLQ.length}</span></div></div>${view==='score'&&step!=='result'?`<button class="btn" data-step="result">${c?'Swipe':'How’s it going?'}</button>`:''}`;
+}
+function reactHtml(q,val){
+ if(val==null)return '';const f=flagOf(q,val);
+ const line=f==='g'?'Swoon. That’s exactly what we look for.':f==='r'?'Hmm. Worth knowing before date two.':'Fine, but not exactly sweeping us off our feet.';
+ return `<span class="flag ${f} pop">${flagSvg}${FLAG[f]}</span><span>${esc(line)}</span>`;
+}
+function qCard(q,s,pop){
+ const val=st.scores[q.id];const opts=q.opts||Array.from({length:q.max+1},(_,i)=>i);
+ return `<div class="q ${val!=null?'scored':''}" style="--sc:${s.sc};--sct:${s.sct}" id="q-${q.id}">
+  <h3>${esc(q.q)}</h3>
+  <div class="crit"><span>${esc(q.name)}</span><span class="rng">${q.opts?'0 or 2':'0–'+q.max}</span></div>
+  <div class="crit-d"><p>${esc(q.d)}</p>${q.bands?'<ul>'+q.bands.map(b=>`<li><b>${b[0]===b[1]?b[0]:b[0]+'–'+b[1]}</b> ${esc(b[2])}</li>`).join('')+'</ul>':''}</div>
+  <div class="chips" role="group" aria-label="Score for ${esc(q.name)}">${opts.map(o=>`<button data-q="${q.id}" data-v="${o}" aria-pressed="${val===o}">${o}</button>`).join('')}</div>
+  <div class="react">${reactHtml(q,val)}</div>
+  <textarea data-note="${q.id}" rows="1" placeholder="Receipts: one line of evidence" aria-label="Evidence for ${esc(q.name)}">${esc(st.notes[q.id]||'')}</textarea>
+ </div>`;
+}
+function profileCard(){
+ return `<div class="pcard" id="pcard">${st.hunting?`<span class="star">${starSvg}Super Like</span>`:''}
+  <div class="ph"><div class="av">${esc(initials(st.name))}</div></div>
+  <div class="bd"><h3>${esc(st.name||'Your prospect')}</h3><div class="meta">${esc(st.sector||'Sector')} · ${st.lead?'Pursued by '+esc(st.lead):'No pursuit lead yet'}</div>
+  <div class="lf"><b>Why they caught our eye:</b> ${esc(st.looking||'Add the signal or story that got you interested')}</div></div></div>`;
+}
+function renderView(){
+ const el=$('view');
+ if(step==='profile'){
+  el.innerHTML=`<span class="tag">Step one</span>
+   <div class="stagehead"><h2>Who caught your eye?</h2><p>Set up their profile. Then three dates, every question answered with evidence, before anyone swipes.</p></div>
+   <div class="pgrid"><div>
+   <label class="f">Prospect name<input id="fName" value="${esc(st.name)}" placeholder="e.g. Northwind Energy" autocomplete="off"></label>
+   <label class="f">Sector<input id="fSector" value="${esc(st.sector)}" placeholder="e.g. Energy and utilities" autocomplete="off"></label>
+   <label class="f">Pursuit lead<input id="fLead" value="${esc(st.lead)}" placeholder="Who’s doing the asking out?" autocomplete="off"></label>
+   <label class="f">Why they caught our eye<input id="fLook" value="${esc(st.looking)}" placeholder="e.g. New CEO, funded expansion into Germany" autocomplete="off"></label>
+   <label class="toggle"><input type="checkbox" id="fHunt" ${st.hunting?'checked':''}><span><b>Super Like: +5</b><br>They’re on our approved regional or local sector proactive target list (the Hunting Premium).</span></label>
+   </div>${profileCard()}</div>
+   <div class="rule"><b>The golden rule</b>No swiping until all three dates are done. Every question gets a score and a line of evidence. Nobody swipes right on a first impression.</div>
+   <div class="nav"><button class="btn ghost" id="reset">Start a new prospect</button><button class="btn" data-step="s1" ${st.name.trim()?'':'disabled'} id="go">Go on a first date →</button></div>`;
+  return;
+ }
+ if(step==='result')return renderResult();
+ const i=STAGES.findIndex(s=>s.id===step),s=STAGES[i];
+ const next=i<2?`${STAGES[i+1].date}: ${STAGES[i+1].title}`:'Time to swipe';
+ el.innerHTML=`<div class="stagehead"><span class="tag">${s.date} · stage ${s.n} of 3</span><h2>${esc(s.title)}</h2><p>${esc(s.flirt)} <br>${esc(s.sub)}${st.name?' · '+esc(st.name):''}</p></div>
+  ${s.qs.map(q=>qCard(q,s)).join('')}
+  <div class="subtotal" style="--sc:${s.sc};--sct:${s.sct}"><span>${s.date} total</span><span>${stageTotal(s)} / ${s.max}</span></div>
+  <div class="nav"><button class="btn ghost" data-step="${i?STAGES[i-1].id:'profile'}">← Back</button><button class="btn" data-step="${i<2?STAGES[i+1].id:'result'}">${esc(next)} →</button></div>`;
+}
+function renderResult(){
+ const el=$('view'),n=total(),v=verdictOf(n),c=complete();
+ const missing=ALLQ.filter(q=>st.scores[q.id]==null),noEv=ALLQ.filter(q=>st.scores[q.id]!=null&&!(st.notes[q.id]||'').trim());
+ if(!c){
+  const dates=STAGES.filter(stageDone).length;
+  el.innerHTML=`<span class="tag">Swipe</span><div class="stagehead"><h2>Easy, tiger</h2><p>You’ve finished ${dates} of 3 dates and there ${missing.length>1?'are':'is'} ${missing.length} question${missing.length>1?'s':''} left. Nobody swipes right on a first impression.</p></div>
+   <div class="breakdown" style="max-width:none">${missing.map(q=>{const s=STAGES.find(s=>s.qs.includes(q));return `<div><span>${esc(q.q)} <small style="font-weight:400;color:var(--muted)">${s.date} · ${esc(q.name)}</small></span><button class="btn ghost" style="min-height:40px;padding:4px 14px" data-step="${s.id}" data-jump="${q.id}">Answer</button></div>`}).join('')}</div>`;
+  return;
+ }
+ const fc=flagCounts();
+ el.innerHTML=`<div class="result"><div class="hearts" id="hearts"></div><span class="tag">Compatibility check</span>
+  <div class="pair"><div class="av we">${weMark}</div><div class="av">${esc(initials(st.name))}</div></div>
+  <h2 class="big">${v.h}</h2><div class="sub">${esc(v.sub)} We. × ${esc(st.name)}</div>
+  <div class="deck"><div class="mcard v ${v.cls} on" id="mcard" tabindex="0" aria-label="Match card. Swipe right or press the right arrow to copy for HubSpot; swipe left or press the left arrow to pass.">
+   <span class="stamp yes">HUBSPOT</span><span class="stamp no">PASS</span>
+   <div class="row1"><span class="n">${n}</span><span class="of">out of 88${st.hunting?'<br>incl. +5 Super Like':''}</span></div>
+   <div class="h">Next move</div><p>${v.p}</p></div>
+   <div class="hint">Swipe the card, or use the buttons</div></div>
+  <div class="swipe"><div><button class="no" id="pass" aria-label="Pass and start another prospect">✕</button><small>Pass</small></div><div><button class="yes" id="keep" aria-label="Copy the summary for HubSpot">♥</button><small>Copy for HubSpot</small></div></div>
+  <div class="status" role="status" id="status">${status}</div>
+  ${noEv.length?`<div class="warn"><b>${noEv.length} answer${noEv.length>1?'s have':' has'} no receipts yet.</b> The golden rule says every question gets a line of evidence, so add it before you share.</div>`:''}
+  <div class="breakdown">${STAGES.map(s=>`<div><span>${s.date}: ${esc(s.title)}</span><span>${stageTotal(s)} / ${s.max}</span></div>`).join('')}<div><span>Super Like: Hunting Premium</span><span>${st.hunting?'+5':'0'}</span></div>
+   <div><span>Flags</span><span class="flags" style="margin:0">${Object.keys(FLAG).map(k=>`<span class="flag ${k}">${flagSvg}${fc[k]}</span>`).join('')}</span></div></div>
+  </div>`;
+ bindSwipe();
+ if(v.k==='match'&&!celebrated){celebrated=true;burst()}
+}
+function burst(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const h=$('hearts');if(!h)return;
+ h.innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${5+Math.random()*90}%;font-size:${16+Math.random()*22}px;animation-delay:${(Math.random()*1.2).toFixed(2)}s">♥</i>`).join('');
+}
+function bindSwipe(){
+ const c=$('mcard');if(!c)return;let x0=null,dx=0;
+ const stamps=()=>{c.querySelector('.stamp.yes').style.opacity=Math.max(0,dx/120);c.querySelector('.stamp.no').style.opacity=Math.max(0,-dx/120)};
+ c.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;c.classList.add('drag');c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;stamps()});
+ const end=()=>{if(x0==null)return;x0=null;c.classList.remove('drag');
+  if(dx>110){c.style.transform='translateX(140%) rotate(18deg)';setTimeout(keep,250)}
+  else if(dx<-110){c.style.transform='translateX(-140%) rotate(-18deg)';setTimeout(pass,250)}
+  else{c.style.transform='';dx=0;stamps()}};
+ c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+ c.addEventListener('keydown',e=>{if(e.key==='ArrowRight')keep();if(e.key==='ArrowLeft')pass()});
+}
+function setStatus(html){status=html;const s=$('status');if(s)s.innerHTML=html}
+async function keep(){
+ const c=$('mcard');if(c)c.style.transform='';
+ try{await navigator.clipboard.writeText(summary());setStatus('Copied. Paste the summary into the HubSpot record.')}catch(err){setStatus('Your browser blocked copying. Tap the heart to try again.')}
+}
+function pass(){undo={st:JSON.parse(JSON.stringify(st))};st=blank();step='profile';celebrated=false;save();status='';render();window.scrollTo({top:0});
+ const v=$('view');const d=document.createElement('div');d.className='status';d.innerHTML='Passed. Plenty more fish. <button id="undo">Undo</button>';v.prepend(d)}
+function summary(){
+ const n=total(),v=verdictOf(n),a=s=>s.replace(/[’‘]/g,"'").replace(/[“”]/g,'"');
+ return a([`Fit to Pursue: ${st.name}${st.sector?' ('+st.sector+')':''}`,`Score: ${n} / 88${st.hunting?' (incl. +5 Hunting Premium)':''} – ${v.h}`,`Next step: ${v.p}`,st.lead?`Pursuit lead: ${st.lead}`:'',st.looking?`Why they caught our eye: ${st.looking}`:'',
+  ...STAGES.flatMap(s=>[`\n${s.date} – ${s.title}: ${stageTotal(s)} / ${s.max}`,...s.qs.map(q=>`• ${q.name}: ${st.scores[q.id]??'–'} / ${q.max}${st.notes[q.id]?' – '+st.notes[q.id]:''}`)])].filter(Boolean).join('\n'));
+}
+function render(){renderSteps();renderView();renderMeter()}
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.q){const q=ALLQ.find(x=>x.id===b.dataset.q),v=+b.dataset.v;if(st.scores[q.id]===v)delete st.scores[q.id];else st.scores[q.id]=v;save();
+  const s=STAGES.find(s=>s.qs.includes(q));$('q-'+q.id).outerHTML=qCard(q,s);
+  document.querySelector(`#q-${q.id} [data-v="${v}"]`)?.focus();
+  const sub=document.querySelector('.subtotal span:last-child');if(sub)sub.textContent=`${stageTotal(s)} / ${s.max}`;renderSteps();renderMeter();return}
+ if(b.dataset.step){step=b.dataset.step;status='';save();render();
+  const j=b.dataset.jump;if(j)setTimeout(()=>$('q-'+j)?.scrollIntoView({behavior:'smooth',block:'center'}),50);else window.scrollTo({top:0,behavior:'smooth'});return}
+ if(b.id==='reset'){st=blank();step='profile';status='';celebrated=false;save();render();return}
+ if(b.id==='pass'){pass();return}
+ if(b.id==='keep'){keep();return}
+ if(b.id==='undo'&&undo){st=undo.st;undo=null;step='result';celebrated=true;save();render();return}
+});
+const refreshCard=()=>{const p=$('pcard');if(p)p.outerHTML=profileCard()};
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.note){st.notes[t.dataset.note]=t.value;save();return}
+ const map={fName:'name',fSector:'sector',fLead:'lead',fLook:'looking'};
+ if(map[t.id]){st[map[t.id]]=t.value;save();refreshCard();if(t.id==='fName'){$('go').disabled=!t.value.trim();renderSteps()}}
+});
+document.addEventListener('change',e=>{if(e.target.id==='fHunt'){st.hunting=e.target.checked;save();refreshCard();renderMeter()}});
+
+render();
+
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>

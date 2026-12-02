@@ -1,0 +1,14 @@
+{
+  "name": "Fit to Pursue",
+  "short_name": "Fit to Pursue",
+  "description": "Before you swipe: score a prospect with the We. Fit to Pursue methodology.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF4ED",
+  "theme_color": "#800239",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
